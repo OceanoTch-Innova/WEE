@@ -1,7 +1,7 @@
 {
   "name": "OceanoTech Innova",
   "short_name": "OceanoTech",
-  "description": "Inteligencia operacional para acuicultura.",
+  "description": "Tecnología para comprender, modelar y anticipar sistemas acuícolas.",
   "lang": "es-CL",
   "start_url": "/",
   "display": "standalone",
@@ -9,7 +9,7 @@
   "theme_color": "#0757d8",
   "icons": [
     {
-      "src": "/favicon.png",
+      "src": "/logo.png",
       "sizes": "500x500",
       "type": "image/png",
       "purpose": "any"

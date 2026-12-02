@@ -7,36 +7,39 @@ servidor especial para desplegarse en Cloudflare Pages.
 ## Contenido
 
 ~~~text
-pagina web WEE/
-├── index.html              Página y metadatos SEO
-├── style.css               Sistema visual responsive
-├── script.js               Enrutamiento hash y menú móvil
-├── favicon.png             Icono principal del sitio
-├── favicon.ico             Favicon compatible con navegadores
-├── logo.png                Icono para Apple y datos estructurados
-├── site.webmanifest        Metadatos para instalación y accesos directos
-├── robots.txt              Indicaciones de rastreo
-└── sitemap.xml             URL canónica para buscadores
+index.html                 Sitio comercial B2B (hero por escenas, BlueTwins, contacto) y SEO
+assets/css/site.css        Estilos del sitio (identidad: verde azulado, IBM Plex / Inter / JetBrains Mono)
+assets/js/site.js          Escenas, demo batimétrica, formulario y eventos de analítica
+assets/imagenes/hero/      Imágenes de las 4 escenas (WebP, 1248 y 720 px)
+functions/api/contacto.js  Cloudflare Pages Function: recepción real de solicitudes
+tests/contacto.test.mjs    Pruebas de la función (npm test)
+privacidad/index.html      Política de privacidad
+style.css, script.js       Código previo (enrutamiento hash) que index.html ya no enlaza
 ~~~
 
-El símbolo de marca se usa como favicon y no se muestra dentro de la interfaz.
-La página utiliza un wordmark tipográfico para mantener la experiencia limpia y
-legible.
+## Formulario de contacto
 
-## Rutas
+El formulario envía a `/api/contacto` (Pages Function) y se entrega por correo
+con Resend. Configura en Cloudflare Pages → Settings → Variables and Secrets:
 
-Las rutas funcionan con hash; por eso Cloudflare Pages puede servir el sitio
-sin reglas de redirección adicionales.
+| Variable | Tipo | Uso |
+| --- | --- | --- |
+| RESEND_API_KEY | Secreto, obligatoria | API de Resend |
+| CONTACT_TO_EMAIL | Obligatoria | Destino(s) de los leads, separados por coma |
+| CONTACT_FROM_EMAIL | Obligatoria | Remitente de un dominio verificado en Resend |
+| TURNSTILE_SECRET_KEY | Secreto, recomendada | Verificación de Turnstile (y pegar la site key en la meta `turnstile-sitekey` de index.html) |
+| ALLOWED_ORIGINS | Opcional | Orígenes adicionales (p. ej. previews) |
+| CRM_WEBHOOK_URL | Opcional | Reenvía cada lead como JSON a un CRM |
+| RATE_LIMIT, LEADS | KV opcionales | Límite de frecuencia persistente y respaldo de leads |
 
-| Ruta | Uso |
-| --- | --- |
-| #/inicio | Presentación de OceanoTech Innova |
-| #/plataforma | Funcionamiento y capacidades de la plataforma |
-| #/investigacion | Biblioteca de investigación aplicada |
-| #/contacto | Canales directos de contacto |
-| #/legal | Privacidad; enlazada únicamente desde el pie |
-| #/acceso | Ruta interna, sin enlaces de navegación |
-| #/estado | Ruta interna, sin enlaces de navegación |
+Sin las tres obligatorias la función responde 503 y el sitio muestra error: no
+simula envíos. Pruebas: `npm test`.
+
+## Analítica
+
+Los eventos se publican en `window.dataLayer` y como `CustomEvent("ot:event")`:
+bluetwins_view, demo_open, cta_meeting_click, audience_select, form_start,
+form_success, form_error, collab_click. No se carga ningún rastreador.
 
 ## Investigación
 
